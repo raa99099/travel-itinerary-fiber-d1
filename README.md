@@ -65,8 +65,8 @@ travel-itinerary-fiber-d1/
 │       │   └── auth.go                 # Middleware autentikasi
 │       ├── model/
 │       │   └── models.go               # Definisi model GORM (User, Itinerary, Spot, SpotNote)
-│       ├── repository/                 # Query & akses data database
-│       └── service/                    # Logika bisnis tiap modul
+│       
+│       
 └── frontend/
     ├── .env.example
     ├── index.html
