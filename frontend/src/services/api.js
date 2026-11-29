@@ -93,8 +93,24 @@ export const api = {
   updateItinerary: (id, payload) => apiRequest(`/itineraries/${id}`, { method: 'PUT', body: payload }),
   deleteItinerary: (id) => apiRequest(`/itineraries/${id}`, { method: 'DELETE' }),
 
-  listSpots: (itineraryId) =>
-    apiRequest(itineraryId ? `/spots?itinerary_id=${itineraryId}` : '/spots'),
+    listSpots: (params = {}) => {
+    const query = new URLSearchParams();
+
+    if (typeof params === 'string' || typeof params === 'number') {
+      if (params) query.set('itinerary_id', params);
+    } else {
+      if (params.itinerary_id) query.set('itinerary_id', params.itinerary_id);
+      if (params.day_number) query.set('day_number', params.day_number);
+      if (params.search) query.set('search', params.search);
+      if (params.page) query.set('page', params.page);
+      if (params.limit) query.set('limit', params.limit);
+    }
+
+    const queryString = query.toString();
+    return apiRequest(`/spots${queryString ? `?${queryString}` : ''}`);
+  },
+
+  getSpot: (id) => apiRequest(`/spots/${id}`),
   createSpot: (payload) => apiRequest('/spots', { method: 'POST', body: payload }),
   updateSpot: (id, payload) => apiRequest(`/spots/${id}`, { method: 'PUT', body: payload }),
   deleteSpot: (id) => apiRequest(`/spots/${id}`, { method: 'DELETE' }),

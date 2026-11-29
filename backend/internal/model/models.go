@@ -26,15 +26,15 @@ type Itinerary struct {
 }
 
 type Spot struct {
-	ID            uint      `json:"id" gorm:"primaryKey"`
-	ItineraryID   uint      `json:"itinerary_id" gorm:"not null"`
-	Itinerary     Itinerary `json:"itinerary,omitempty" gorm:"foreignKey:ItineraryID"`
-	Name          string    `json:"name" gorm:"size:150;not null"`
-	Category      string    `json:"category" gorm:"size:80;not null"`
-	VisitStatus   string    `json:"visit_status" gorm:"size:30;default:planned;not null"`
-	EstimatedCost int64     `json:"estimated_cost" gorm:"default:0"`
-	CreatedAt     time.Time `json:"created_at"`
-	UpdatedAt     time.Time `json:"updated_at"`
+	ID          uint      `json:"id" gorm:"primaryKey"`
+	ItineraryID uint      `json:"itinerary_id" gorm:"not null"`
+	Itinerary   Itinerary `json:"itinerary,omitempty" gorm:"foreignKey:ItineraryID"`
+	Name        string    `json:"name" gorm:"size:150;not null"`
+	Location    string    `json:"location" gorm:"size:200"`
+	DayNumber   int       `json:"day_number" gorm:"not null;default:1"`
+	Notes       string    `json:"notes" gorm:"type:text"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
 }
 
 type SpotNote struct {
